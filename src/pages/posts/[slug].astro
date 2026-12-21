@@ -1,6 +1,9 @@
 ---
 import { getCollection, render } from "astro:content";
-import Layout from "../../layouts/Layout.astro";
+import BlogCard from "../../components/blog-card/BlogCard";
+import PostBody from "../../components/PostBody.astro";
+import ReadMore from "../../components/ReadMore.astro";
+import Base from "../../layouts/Base.astro";
 
 export async function getStaticPaths() {
   const posts = await getCollection("posts");
@@ -11,7 +14,15 @@ const { post } = Astro.props;
 const { Content } = await render(post);
 ---
 
-<Layout title={post.data.title}>
-  <h1>{post.data.title}</h1>
-  <Content />
-</Layout>
+<Base title={post.data.title}>
+  <div
+    class="relative w-full h-full p-[10px] sm:pr-[30px] pr-[15px] overflow-y-scroll hide_scroll"
+    id="_page_container"
+  >
+    <BlogCard client:load showProgress={true}>
+      <ReadMore />
+      <PostBody><Content /></PostBody>
+      <ReadMore />
+    </BlogCard>
+  </div>
+</Base>

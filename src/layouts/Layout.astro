@@ -1,24 +1,17 @@
 ---
 import Footer from "../components/footer";
-import "../styles/global.css";
+import Base from "./Base.astro";
 
 type Props = { title: string };
 const { title } = Astro.props;
 ---
 
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title}</title>
-  </head>
-  <body>
-    <div
-      class="min-h-screen relative bg-cyber-black text-cyber-green flex flex-col justify-between px-10 gap-5 pb-2"
-      id="_layout"
-    >
-      <slot />
-      <Footer client:load />
-    </div>
-  </body>
-</html>
+<Base title={title}>
+  <div
+    class="min-h-screen relative bg-cyber-black text-cyber-green flex flex-col justify-between px-10 gap-5 pb-2"
+    id="_layout"
+  >
+    <slot />
+    <Footer client:load />
+  </div>
+</Base>
