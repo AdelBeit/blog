@@ -11,7 +11,8 @@ type PostType = {
     url: string
   }
   content: string
-  tags:string
+  tags: string
+  hiddenFields?: string
 }
 
 export default PostType
