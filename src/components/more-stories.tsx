@@ -1,18 +1,23 @@
 import PostPreview from "./post-preview";
-import type Post from "../interfaces/post";
+import type { Post } from "../interfaces/post";
 import { TypeWriter } from "./utils/TypeWriter";
 
 type Props = {
-  posts: Post[];
-  showHeader?:boolean;
+  posts: Pick<
+    Post,
+    "slug" | "title" | "date" | "coverImage" | "author" | "excerpt" | "tags"
+  >[];
+  showHeader?: boolean;
 };
 
-const MoreStories = ({ posts,showHeader=false}: Props) => {
+const MoreStories = ({ posts, showHeader = false }: Props) => {
   return (
     <section className="relative w-full">
-      {showHeader && <h2 className="mb-8 text-md md:text-xl font-bold tracking-tighter leading-tight">
-        <TypeWriter content="More Stories" />
-      </h2>}
+      {showHeader && (
+        <h2 className="mb-8 text-md md:text-xl font-bold tracking-tighter leading-tight">
+          <TypeWriter content="More Stories" />
+        </h2>
+      )}
       <div className="relative flex flex-col w-full gap-5">
         {posts.map((post) => (
           <PostPreview

@@ -1,6 +1,6 @@
-import type Author from './author'
+import type { Author } from './author'
 
-type PostType = {
+export type Post = {
   slug: string
   title: string
   date: string
@@ -11,8 +11,6 @@ type PostType = {
     url: string
   }
   content: string
-  tags: string
-  hiddenFields?: string
+  tags: string[]
+  hiddenFields?: string[]
 }
-
-export default PostType
