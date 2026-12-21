@@ -1,5 +1,5 @@
 import { COLORS } from "../../lib/constants";
-import { SVGProps } from "./types";
+import type { SVGProps } from "./types";
 type Props = Omit<SVGProps, "height"> & {
   active?: boolean;
   index?: number;

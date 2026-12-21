@@ -1,5 +1,4 @@
-import { ReactNode, forwardRef, useCallback, useEffect, useState } from "react";
-import PostBody from "../post-body";
+import { type ReactNode, useCallback, useEffect, useState } from "react";
 import ProgressBlock from "./ProgressBlock";
 import styles from "./BlogCard.module.css";
 import cs from "classnames";
@@ -12,8 +11,8 @@ type Props = {
 };
 
 const BlogCard = ({ showProgress = false, children }: Props) => {
-  const [blogCard, setBlogCard] = useState<HTMLElement>(null);
-  const [pageNode, setPageNode] = useState<HTMLElement>(null);
+  const [blogCard, setBlogCard] = useState<HTMLElement | null>(null);
+  const [pageNode, setPageNode] = useState<HTMLElement | null>(null);
   const [activeBlocks, setActiveBlocks] = useState(0);
   const TOTAL_READ_BLOCKS = 50;
 
@@ -25,35 +24,30 @@ const BlogCard = ({ showProgress = false, children }: Props) => {
     (node: HTMLElement) => (node.style.overflowY = "hidden"),
     []
   );
-  const handleScroll = (e: MouseEvent) => {
-    if (isVisible(blogCard)) {
+  const handleScroll = () => {
+    if (blogCard && isVisible(blogCard)) {
       enableScroll(blogCard);
+      const progress = document.querySelector("#progress");
+      if (!progress) return;
       const currScrollPercentage = parseInt(
-        getComputedStyle(document.querySelector("#progress")).getPropertyValue(
-          "--scrolled"
-        )
+        getComputedStyle(progress).getPropertyValue("--scrolled")
       );
-      console.log(
-        getComputedStyle(document.querySelector("#progress")).getPropertyValue(
-          "--scrolled"
-        )
-      );
-      const activeblocks = currScrollPercentage / (100 / TOTAL_READ_BLOCKS);
-      setActiveBlocks(activeblocks);
+      setActiveBlocks(currScrollPercentage / (100 / TOTAL_READ_BLOCKS));
     } else {
       // disableScroll(blogCard);
     }
   };
 
-  const cardRef = useCallback((node: HTMLElement) => {
+  const cardRef = useCallback((node: HTMLElement | null) => {
     if (node && showProgress) {
-      const page = document.querySelector("#_page_container") as HTMLElement;
+      const page = document.querySelector<HTMLElement>("#_page_container");
+      const card = page?.querySelector<HTMLElement>(".overflow-y-scroll");
+      const progress = document.querySelector<HTMLElement>("#progress");
+      if (!page || !card || !progress) return;
       setBlogCard(node);
       setPageNode(page);
-      const card = page.querySelector(".overflow-y-scroll") as HTMLElement;
-      card.style["scroll-timeline"] = "--blog-scroll y";
-      const progress = document.querySelector("#progress") as HTMLElement;
-      progress.style["animation-timeline"] = "--blog-scroll";
+      card.style.setProperty("scroll-timeline", "--blog-scroll y");
+      progress.style.setProperty("animation-timeline", "--blog-scroll");
     }
   }, []);
   useEffect(() => {
