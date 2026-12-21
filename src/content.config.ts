@@ -15,6 +15,10 @@ const posts = defineCollection({
       .string()
       .transform((tags) => tags.split(",").map((tag) => tag.trim()))
       .default([]),
+    hiddenFields: z
+      .string()
+      .transform((fields) => fields.split(",").map((field) => field.trim()))
+      .default([]),
   }),
 });
 
