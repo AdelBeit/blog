@@ -64,6 +64,7 @@ export default function Post({ post, morePosts, preview }: Props) {
         </a>
         <PostHeader
           title={post.title}
+          hiddenFields={post.hiddenFields}
           coverImage={post.coverImage}
           date={post.date}
           author={post.author}

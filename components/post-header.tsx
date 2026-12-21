@@ -9,12 +9,14 @@ type Props = {
   coverImage: string;
   date: string;
   author: Author;
+  hiddenFields?: string;
 };
 
-const PostHeader = ({ title, coverImage, date, author }: Props) => {
+const PostHeader = ({ title, hiddenFields: _hiddenFields, coverImage, date, author }: Props) => {
+  const hiddenFields = _hiddenFields?.split(',') || [];
   return (
     <>
-      <PostTitle>{title}</PostTitle>
+      {hiddenFields.includes('title') && <PostTitle>{title}</PostTitle>}
       {/* <div className="hidden md:block md:mb-12">
         <Avatar name={author.name} picture={author.picture} />
       </div>
