@@ -11,8 +11,8 @@ interface Props {
   cb?: (args?: cbOptionalArgs) => void;
 }
 
-export function TypeWriter({ content, classes = "", cb = ({}) => {} }: Props) {
-  const [contentNode, setContentNode] = useState<HTMLSpanElement>(null);
+export function TypeWriter({ content, classes = "", cb = () => {} }: Props) {
+  const [contentNode, setContentNode] = useState<HTMLSpanElement | null>(null);
 
   const contentRef = useCallback((node: HTMLElement) => {
     if (node) {

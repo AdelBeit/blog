@@ -1,8 +1,6 @@
-import Container from "./container";
 import { GITHUB_PATH } from "../lib/constants";
 import Icon from "./Icon";
 import Github from "./svgs/Github";
-import BlogCardFrame from "./blog-card/BlogCardFrame";
 import { TypeWriter } from "./utils/TypeWriter";
 import cs from "classnames";
 
