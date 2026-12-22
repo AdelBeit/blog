@@ -24,7 +24,7 @@ First step is setting and viewing the user preference.
 
 Here's how:
 
-```javascript
+```svelte
 // routes/+page.svelte
 <script>
   // defaults to 'en';
@@ -57,7 +57,7 @@ export const locale = writable(defaultLocale);
 The locale selector is located inside the navbar, which I want to be nearly global to this site so it will live in `+layout.svelte`
 Here's how to use that store, in a dumbed down version of my use case.
 
-```javascript
+```svelte
 // routes/+layout.svelte
 <script>
   import { locale } from "$lib/utils/stores.js";
@@ -89,7 +89,7 @@ export const locale = writable(storedLocale);
 locale.subscribe((val) => browser && localStorage.setItem('locale', val));
 ```
 
-```javascript
+```svelte
 // routes/+layout.svelte
 <script>
   import { locale } from "$lib/utils/stores.js";
@@ -140,7 +140,7 @@ export function load({ cookies }) {
 }
 ```
 
-```javascript
+```svelte
 <script>
 // routes/+layout.svelte
   import { locale } from "$lib/utils/stores.js";
