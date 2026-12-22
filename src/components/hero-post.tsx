@@ -1,8 +1,7 @@
 import Avatar from "./avatar";
 import DateFormatter from "./date-formatter";
 import CoverImage from "./cover-image";
-import Link from "next/link";
-import type Author from "../interfaces/author";
+import type { Author } from "../interfaces/author";
 import BlogCard from "./blog-card/BlogCard";
 
 type Props = {
@@ -25,13 +24,9 @@ const HeroPost = ({
   return (
     <section className="relative w-full p-[10px] sm:pr-[30px] pr-[15px]">
       <h3 className="mb-4 text-4xl lg:text-5xl leading-tight">
-        <Link
-          as={`/posts/${slug}`}
-          href="/posts/[slug]"
-          className="hover:underline"
-        >
+        <a href={`/posts/${slug}`} className="hover:underline">
           {title}
-        </Link>
+        </a>
       </h3>
       <div className="mb-4 md:mb-0 text-lg">
         <DateFormatter dateString={date} />
