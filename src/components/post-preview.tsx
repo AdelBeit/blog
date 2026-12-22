@@ -1,13 +1,9 @@
-import Avatar from "./avatar";
 import DateFormatter from "./date-formatter";
-import CoverImage from "./cover-image";
-import Link from "next/link";
-import type Author from "../interfaces/author";
 import BlogCardFrame from "./blog-card/BlogCardFrame";
 import styles from "./PostPreview.module.css";
 import cs from "classnames";
-import { useCallback, useEffect, useRef } from "react";
 import TagChip from "./tag-chips";
+import type { Author } from "../interfaces/author";
 
 type Props = {
   title: string;
@@ -16,7 +12,7 @@ type Props = {
   excerpt: string;
   author: Author;
   slug: string;
-  tags?:string;
+  tags?: string[];
 };
 
 const PostPreview = ({
@@ -26,7 +22,7 @@ const PostPreview = ({
   excerpt,
   author,
   slug,
-  tags='galaxy, planet, world',
+  tags = ["galaxy", "planet", "world"],
 }: Props) => {
   return (
     <div
@@ -35,7 +31,7 @@ const PostPreview = ({
         styles["container"]
       )}
     >
-      <Link as={`/posts/${slug}`} href="/posts/[slug]">
+      <a href={`/posts/${slug}`}>
         <BlogCardFrame
           outerClasses={cs("z-[2]", styles["card_graphic_wrapper"])}
           innerClasses={cs("", styles["card_graphic"])}
@@ -49,16 +45,15 @@ const PostPreview = ({
             {title}
           </span>
           <span className="flex flex-wrap gap-2 text-[0.5rem] md:text-[0.825rem] sm:text-sm sm:gap-4 row-start-2 row-end-3 justify-self-start align-self-end max-w-full">
-            {tags.split(",").map((t, i) => {
-              const tag = t.trim();
-              return <TagChip key={`${tag}-${i}`} name={tag} />;
-            })}
+            {tags.map((tag, i) => (
+              <TagChip key={`${tag}-${i}`} name={tag} />
+            ))}
           </span>
           <span className="row-start-2 row-end-3 text-[0.7rem] md:text-sm lg:text-md place-self-end pr-2">
             <DateFormatter dateString={date} />
           </span>
         </div>
-      </Link>
+      </a>
     </div>
   );
 };

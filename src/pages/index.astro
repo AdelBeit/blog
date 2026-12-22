@@ -1,21 +1,37 @@
 ---
 import { getCollection } from "astro:content";
+import Icon from "../components/Icon";
+import MoreStories from "../components/more-stories";
+import Github from "../components/svgs/Github";
+import { TypeWriter } from "../components/utils/TypeWriter";
 import Layout from "../layouts/Layout.astro";
+import { GITHUB_PATH, HOME_PATH } from "../lib/constants";
 
-const posts = (await getCollection("posts")).sort(
-  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
-);
+const posts = (await getCollection("posts"))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .map((post) => ({
+    slug: post.id,
+    title: post.data.title,
+    coverImage: post.data.coverImage ?? "",
+    date: post.data.date.toISOString(),
+    excerpt: post.data.excerpt ?? "",
+    author: post.data.author,
+    tags: post.data.tags,
+  }));
 ---
 
 <Layout title="Adele's Blog">
-  <h1>Blog</h1>
-  <ul>
-    {
-      posts.map((post) => (
-        <li>
-          <a href={`/posts/${post.id}`}>{post.data.title}</a>
-        </li>
-      ))
-    }
-  </ul>
+  <div class="flex flex-col gap-5 mt-5 justify-between">
+    <div class="flex justify-between h-[45px]">
+      <a href={HOME_PATH}>
+        <h2 class="text-md md:text-xl font-bold tracking-tighter leading-tight">
+          <TypeWriter client:load content="Blog" />
+        </h2>
+      </a>
+      <Icon link={GITHUB_PATH}>
+        <Github innerclasses="w-[40px] text-cyber-amber hover:text-cyber-green" />
+      </Icon>
+    </div>
+    <MoreStories posts={posts} />
+  </div>
 </Layout>
