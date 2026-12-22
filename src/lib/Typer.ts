@@ -3,24 +3,24 @@ export default class Typer {
   inputText: string;
   outputText: string = "";
   element: HTMLSpanElement;
-  cursorElement!: HTMLSpanElement;
+  cursorElement: HTMLSpanElement | null = null;
   typerCursor: number = 0;
   cursorCharacter: string = ".";
   typeDelay: number = 50;
   sentenceDelay: number = 400;
   cursorBlinkDelay: number = 800;
-  timeout!: number;
-  typerInterval!: number;
-  cursorBlinkInterval!: number;
+  timeout: number = 0;
+  typerInterval: number = 0;
+  cursorBlinkInterval: number = 0;
   doneTyping: Promise<boolean>;
-  doneTypingResolve!: (value: boolean | PromiseLike<boolean>) => void;
+  doneTypingResolve: (value: boolean | PromiseLike<boolean>) => void;
 
   constructor(element: HTMLSpanElement, text: string) {
     this.element = element;
     this.inputText = text;
-    this.doneTyping = new Promise<boolean>((res) => {
-      this.doneTypingResolve = res;
-    });
+    const { promise, resolve } = Promise.withResolvers<boolean>();
+    this.doneTyping = promise;
+    this.doneTypingResolve = resolve;
   }
 
   start() {
