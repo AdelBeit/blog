@@ -2,21 +2,20 @@ import Avatar from "./avatar";
 import DateFormatter from "./date-formatter";
 import CoverImage from "./cover-image";
 import PostTitle from "./post-title";
-import type Author from "../interfaces/author";
+import type { Author } from "../interfaces/author";
 
 type Props = {
   title: string;
   coverImage: string;
   date: string;
   author: Author;
-  hiddenFields?: string;
+  hiddenFields?: string[];
 };
 
-const PostHeader = ({ title, hiddenFields: _hiddenFields, coverImage, date, author }: Props) => {
-  const hiddenFields = _hiddenFields?.split(',') || [];
+const PostHeader = ({ title, hiddenFields = [], coverImage, date, author }: Props) => {
   return (
     <>
-      {hiddenFields.includes('title') && <PostTitle>{title}</PostTitle>}
+      {!hiddenFields.includes('title') && <PostTitle>{title}</PostTitle>}
       {/* <div className="hidden md:block md:mb-12">
         <Avatar name={author.name} picture={author.picture} />
       </div>

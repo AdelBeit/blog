@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from "astro:content";
 import BlogCard from "../../components/blog-card/BlogCard";
+import PostHeader from "../../components/post-header";
 import PostBody from "../../components/PostBody.astro";
 import ReadMore from "../../components/ReadMore.astro";
 import Base from "../../layouts/Base.astro";
@@ -21,6 +22,13 @@ const { Content } = await render(post);
   >
     <BlogCard client:load showProgress={true}>
       <ReadMore />
+      <PostHeader
+        title={post.data.title}
+        hiddenFields={post.data.hiddenFields}
+        coverImage={post.data.coverImage ?? ""}
+        date={post.data.date.toISOString()}
+        author={post.data.author}
+      />
       <PostBody><Content /></PostBody>
       <ReadMore />
     </BlogCard>
