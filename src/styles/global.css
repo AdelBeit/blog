@@ -26,10 +26,6 @@ body {
   color:var(--cyber-green);
 }
 
-#__next {
-  height: 100%;
-  width: 100%;
-}
 
 * {
   box-sizing: border-box;

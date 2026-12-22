@@ -3,17 +3,17 @@ export default class Typer {
   inputText: string;
   outputText: string = "";
   element: HTMLSpanElement;
-  cursorElement: HTMLSpanElement;
+  cursorElement!: HTMLSpanElement;
   typerCursor: number = 0;
   cursorCharacter: string = ".";
   typeDelay: number = 50;
   sentenceDelay: number = 400;
   cursorBlinkDelay: number = 800;
-  timeout: number;
-  typerInterval: number;
-  cursorBlinkInterval: number;
+  timeout!: number;
+  typerInterval!: number;
+  cursorBlinkInterval!: number;
   doneTyping: Promise<boolean>;
-  doneTypingResolve: (value?: boolean | PromiseLike<boolean>) => void;
+  doneTypingResolve!: (value: boolean | PromiseLike<boolean>) => void;
 
   constructor(element: HTMLSpanElement, text: string) {
     this.element = element;
