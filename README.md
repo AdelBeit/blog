@@ -1,32 +1,22 @@
 # Adele's Blog
 
-The source of [blog.adelbeit.com](https://blog.adelbeit.com), built with Astro and hosted on Vercel.
+The source of [blog.adelbeit.com](https://blog.adelbeit.com).
 
-## Develop
+## Why Astro
 
-Node 24 and Yarn 4 are required.
+The blog started as the Next.js blog starter. It rendered posts with `remark-html`, which strips raw HTML, so tags like `<mark>` and `<center>` never showed. It also had no code highlighting and no way to use components in a post. Astro covers what I needed with fewer dependencies:
 
-```bash
-yarn install
-yarn dev        # local dev server
-yarn build      # production build into dist/
-yarn preview    # serve the production build
-yarn typecheck  # Astro and TypeScript checks
-```
+- Markdown with tables, footnotes and raw HTML kept, plus Shiki code highlighting, built in.
+- Content collections with a schema, so a post with missing or invalid front matter fails the build.
+- No JavaScript sent to readers by default. React still works for the few interactive pieces.
 
-## Write a post
+Considered and dropped:
 
-Add a Markdown file to `_posts/`. Its file name becomes the URL, `/posts/<file-name>`.
+- Staying on Next.js with `react-markdown` or unified plugins (`remark-gfm`, `rehype-raw`, `rehype-pretty-code` with Shiki).
+- MDX.
+- A Zod check on the front matter.
+- Velite.
 
-```yaml
----
-title: "Post title"
-date: "2026-01-01T12:00:00.000Z"
-author:
-  name: "Adele Beitvashahi"
-  picture: "/assets/author.png"
-tags: "one, two, three"
----
-```
+## Checks
 
-Optional front matter: `excerpt`, `coverImage`, `ogImage`, and `hiddenFields: "title"` to hide the big title heading on a post that has its own.
+Every pull request is typechecked and built by CI, and checked with Lighthouse for performance regressions.
