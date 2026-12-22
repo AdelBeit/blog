@@ -10,7 +10,7 @@ const ScrollInfo = ({ target }: Props) => {
   const [nodeHeight, setNodeHeight] = useState(0);
   const [docHeight, setDocHeight] = useState(0);
   const [windowHeight, setWindowHeight] = useState(0);
-  const updateInfo = (e?: MouseEvent) => {
+  const updateInfo = (e?: Event) => {
     // If a target is not provided, use the document element
     const node = target || document.documentElement;
     const nodeHeight = node.scrollHeight - node.clientHeight;
