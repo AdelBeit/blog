@@ -1,0 +1,9 @@
+{
+  "ci": {
+    "collect": {
+      "staticDistDir": "./dist",
+      "numberOfRuns": 5,
+      "settings": { "chromeFlags": "--no-sandbox" }
+    }
+  }
+}
